@@ -481,6 +481,7 @@ in
 
           source ${./scripts}/jj-workspaces.zsh
           source ${./scripts}/pr.zsh
+          source ${./scripts}/zvm-yank-clipboard.zsh
         ''
         (lib.mkAfter ''
           [[ -z $REX_BLOCK ]] || ~/.config/agents/rexresume.sh resume
