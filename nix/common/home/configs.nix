@@ -639,7 +639,19 @@ in
 
         source-file -q ~/.tmux.conf.local
       '';
+
+      ".agents/skills/i-have-adhd".source = ./dotfiles/skills/i-have-adhd;
     }
+    # Include the skill body even in clients without skill discovery.
+    // lib.genAttrs [
+      ".codex/AGENTS.md"
+      ".claude/CLAUDE.md"
+      ".config/zed/AGENTS.md"
+      ".gemini/GEMINI.md"
+      ".config/opencode/AGENTS.md"
+    ] (_: {
+      text = builtins.elemAt (lib.splitString "---\n" (builtins.readFile ./dotfiles/skills/i-have-adhd/SKILL.md)) 2;
+    })
     # Each dir under dotfiles/skills/ becomes ~/.claude/skills/<name>.
     # Per-skill links (not one link for the whole skills dir) so other
     # tooling can keep adding its own symlinks next to them.

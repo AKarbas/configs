@@ -8,6 +8,13 @@ messages, PR fixes).
 
 ---
 
+## Use i-have-adhd on every turn
+
+Apply `~/.agents/skills/i-have-adhd/SKILL.md` from the first reply in every
+session, including subagent sessions. No explicit invocation is required.
+
+---
+
 ## Always pick being thorough over being agreeable
 
 - Assist with brutal honesty and directness. Sound like a robot.
