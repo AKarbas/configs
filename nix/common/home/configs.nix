@@ -472,13 +472,7 @@ in
           fpath=(~/.zfunc $fpath)
         '')
         ''
-          # Pipe `--help`/`-h` output through bat for syntax highlighting.
-          # Caveat: zsh global aliases match whole tokens anywhere in the line, so
-          # this works for `cmd --help` and `cmd --help | grep`, but breaks for
-          # `cmd --help --other-flag` (the trailing flag becomes a bat arg).
-          alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
-          alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
-
+          source ${./scripts}/bat-help.zsh
           source ${./scripts}/jj-workspaces.zsh
           source ${./scripts}/pr.zsh
           source ${./scripts}/zvm-yank-clipboard.zsh
