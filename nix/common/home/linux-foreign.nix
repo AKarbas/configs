@@ -9,6 +9,15 @@ let
   # home. Pure evaluation cannot read them and keeps the defaults.
   hostUser = builtins.getEnv "USER";
   hostHome = builtins.getEnv "HOME";
+  gnomeKeyringDbusNames = [
+    "org.freedesktop.secrets"
+    "org.freedesktop.impl.portal.Secret"
+    "org.gnome.keyring"
+  ];
+  gnomeKeyringUnits = [
+    "gnome-keyring-daemon.service"
+    "gnome-keyring-daemon.socket"
+  ];
 in
 {
   # Standalone home-manager on a foreign (non-NixOS) distro.
@@ -39,6 +48,22 @@ in
       $DRY_RUN_CMD $_loginctl enable-linger
     fi
   '';
+
+  # SSH key auth gives no password that unlocks the login keyring. A Secret
+  # Service call, such as `flox activate`, then waits for an unlock prompt
+  # forever. These overrides make the call fail immediately.
+  xdg.dataFile = lib.genAttrs gnomeKeyringDbusNames (name: {
+    target = "dbus-1/services/${name}.service";
+    text = ''
+      [D-BUS Service]
+      Name=${name}
+      Exec=${pkgs.coreutils}/bin/false
+    '';
+  });
+  xdg.configFile = lib.genAttrs gnomeKeyringUnits (unit: {
+    target = "systemd/user/${unit}";
+    source = config.lib.file.mkOutOfStoreSymlink "/dev/null";
+  });
 
   programs.bash = {
     enable = true;
