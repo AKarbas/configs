@@ -644,6 +644,7 @@ in
       ".gemini/GEMINI.md"
       ".config/opencode/AGENTS.md"
     ] (_: {
+      force = true;
       text = builtins.elemAt (lib.splitString "---\n" (builtins.readFile ./dotfiles/skills/i-have-adhd/SKILL.md)) 2;
     })
     # Each dir under dotfiles/skills/ becomes ~/.claude/skills/<name>.
